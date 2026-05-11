@@ -1,0 +1,297 @@
+/* ============================================================
+   Focus Lab Dashboard — Styles
+   ============================================================ */
+
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --border: #2a2d3a;
+  --text: #e1e4ea;
+  --text-muted: #6b7084;
+  --accent: #6366f1;
+  --accent-glow: rgba(99, 102, 241, 0.25);
+  --green: #22c55e;
+  --red: #ef4444;
+  --red-glow: rgba(239, 68, 68, 0.3);
+  --font: "SF Mono", "Fira Code", "JetBrains Mono", monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ---- App Shell ---- */
+
+.app {
+  padding: 24px 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.app-header h1 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.status-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+
+.status-badge.idle {
+  background: var(--surface);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.status-badge.active {
+  background: var(--red-glow);
+  color: var(--red);
+  border: 1px solid var(--red);
+  animation: pulse-badge 2s infinite;
+}
+
+.status-warn {
+  font-size: 0.7rem;
+  color: #f59e0b;
+  margin-left: auto;
+}
+
+@keyframes pulse-badge {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* ---- Stock Dashboard (idle mode) ---- */
+
+.stock-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.stock-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  transition: border-color 0.2s;
+}
+
+.stock-card:hover {
+  border-color: var(--accent);
+}
+
+.stock-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+
+.stock-symbol {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.stock-name {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.stock-price {
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.stock-change {
+  font-size: 0.75rem;
+  text-align: right;
+  margin-top: 2px;
+}
+
+.stock-change.up { color: var(--green); }
+.stock-change.down { color: var(--red); }
+
+/* Mini sparkline (CSS-only bars) */
+.sparkline {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 48px;
+  margin-top: 12px;
+}
+
+.sparkline-bar {
+  flex: 1;
+  border-radius: 2px 2px 0 0;
+  background: var(--border);
+  transition: height 0.6s ease;
+}
+
+.sparkline-bar.up {
+  background: linear-gradient(to top, var(--green), rgba(34, 197, 94, 0.4));
+}
+
+.sparkline-bar.down {
+  background: linear-gradient(to top, var(--red), rgba(239, 68, 68, 0.4));
+}
+
+/* ---- Pomodoro Timer (focus mode) ---- */
+
+.pomodoro-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.pomodoro-ring {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  margin-bottom: 32px;
+}
+
+.pomodoro-ring svg {
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 6;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s linear;
+}
+
+.ring-progress.break {
+  stroke: var(--green);
+}
+
+.pomodoro-time {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.pomodoro-time .minutes {
+  font-size: 3.8rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.pomodoro-time .seconds {
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.pomodoro-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+.pomodoro-session {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Quote */
+.pomodoro-quote {
+  max-width: 520px;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-style: italic;
+  line-height: 1.6;
+  margin-bottom: 28px;
+  padding: 0 16px;
+}
+
+/* Buttons */
+.pomodoro-controls {
+  display: flex;
+  gap: 14px;
+}
+
+.btn {
+  font-family: var(--font);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 10px 28px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.15s;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 14px var(--accent-glow);
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn.primary:hover {
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.btn.danger {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.btn.danger:hover {
+  box-shadow: 0 0 14px var(--red-glow);
+}

@@ -1,0 +1,59 @@
+# ============================================================
+# Focus Lab Configuration
+# ============================================================
+
+# Apps to kill when focus mode activates (macOS app names)
+blocked_apps:
+  - WeChat
+  - Discord
+  - Steam
+  - Spotify
+  - 微信
+
+# Websites that trigger shame notifications
+forbidden_sites:
+  - youtube.com
+  - bilibili.com
+  - netflix.com
+  - twitter.com
+  - x.com
+  - reddit.com
+  - tiktok.com
+  - twitch.tv
+  - instagram.com
+  - facebook.com
+  - douyin.com
+  - iqiyi.com
+  - youku.com
+  - v.qq.com
+
+# PushDeer push key for WeChat notifications
+# Get yours at: https://www.pushdeer.com/
+pushdeer:
+  key: "YOUR_PUSHDEER_KEY_HERE"
+
+# Witty quotes shown on the Pomodoro dashboard
+quotes:
+  - "The market will be there in 45 mins, but your GPA might not."
+  - "Your portfolio can wait. Your degree won't."
+  - "Stonks only go up, but so does your exam difficulty."
+  - "Focus now, trade later. Bears and bulls both respect the grind."
+  - "QQQ can wait. This problem set cannot."
+  - "You're not Warren Buffett yet. Back to the books."
+  - "Every minute of focus is a share of your future IPO."
+  - "The only position you should be building right now is knowledge."
+
+# Pomodoro timer settings (minutes)
+pomodoro:
+  work: 25
+  break: 5
+  long_break: 15
+  sessions_before_long_break: 4
+
+# Network monitor settings (seconds)
+monitor:
+  scan_interval: 5
+  notification_cooldown: 120
+
+# Paths
+flag_file: "/tmp/focus_mode_active"
